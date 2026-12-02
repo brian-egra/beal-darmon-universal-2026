@@ -1,0 +1,628 @@
+\pdfsuppressptexinfo=-1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp Support-Dependent Exponent Bounds for Generalized Fermat Equations and Unconditional Prime Forcing},
+  pdfauthor={Brian Daley},
+  pdfsubject={Number Theory (11D41, 11J86, 11F80, 11G30, 68V20)}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\midop}{mid}
+\DeclareMathOperator{\Nm}{Nm}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\ord}{ord}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\OK}{\mathcal{O}}
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\qq}{\mathfrak{q}}
+
+\title[Universal Beal Exponent Bounds and Unconditional Forcing on $x^7+y^7=z^p$]{%
+Sharp Support-Dependent Exponent Bounds for Generalized Fermat Equations\\
+and Unconditional Prime Forcing on $x^7 + y^7 = z^p$}
+
+\author{Brian Daley}
+\address{Egra}
+\email{brian@egra.ai}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11J86; Secondary 11F80, 11G30, 68V20}
+\keywords{Generalized Fermat equation, Beal conjecture, effective $abc$ bounds, linear forms in logarithms, Darmon's program, Frey abelian varieties, formal verification}
+
+\raggedbottom
+\begin{document}
+
+\begin{abstract}
+We establish two complementary sets of results attacking the principal structural obstructions in the generalized Fermat (Beal) equation $A^x + B^y = C^z$ with pairwise coprime integers $A, B, C \ge 2$ and exponents $x, y, z \ge 3$.
+
+\textbf{Part I (Effective $abc$-for-Powers).} Let $R = \rad(ABC)$, $L = \log R$, $l = \log\log R$, and relabel $((A,x),(B,y),(C,z))$ as $((E,e_E),(O_1,e_1),(O_2,e_2))$ with $2 \mid E$ and $O_1, O_2$ odd. Writing $k_i = \omega(O_i) \ge 1$ and $r_E = \log(\rad(E)/P^+(E)) / L$, we combine Past\'en's subexponential $abc$ and $p$-adic valuation bounds (2024) with an exact radical simplex optimization to prove for all $(k_1, k_2) \in \ZZ_{\ge 1}^2$:
+\begin{gather*}
+\midop(x,y,z) \le R^{\frac{1 - r_E}{k_1 + k_2 + 1}} \exp\!\bigl(O(\sqrt{L l})\bigr), \\
+x y z \le R^{(1 - r_E)\max\!\left(\frac{1}{\min(k_1,k_2)+2},\, \frac{2}{k_1+k_2+1}\right)} \exp\!\bigl(O(\sqrt{L l})\bigr).
+\end{gather*}
+Both simplex exponents are algebraically sharp. Consequently, $xyz \le R^{2/3}\exp(O(\sqrt{L l}))$ holds unconditionally for \emph{all} coprime Beal triples, while every composite-odd triple $(k_1,k_2) \neq (1,1)$ satisfies $\midop(x,y,z) \le R^{1/4}\exp(O(\sqrt{L l}))$ and $xyz \le R^{1/2}\exp(O(\sqrt{L l}))$. In the single residual prime-power case $(k_1,k_2)=(1,1)$, we prove an exact four-condition dichotomy and establish a pure two-logarithm Bugeaud--Laurent collapse $e_E v_2(E) \le \frac{16}{3(\log 2)^4}(1+o(1))(\log R)^4 \allowbreak \approx 23.105(\log R)^4$ independent of $\omega(E)$ (exponentially sharper than $\exp(O(\sqrt{L l}))$), together with pure polylogarithmic height and exponent bounds for fixed $k_E = \omega(E)$ and sharp $q_2$- and primorial-density thresholds.
+
+\textbf{Part II (Darmon's Program).} For every odd prime $r = 2g + 1 \ge 3$ and every prime $q \equiv -1 \pmod r$, we prove that the Darmon--Kraus polynomial $F_r^-(x; A, B)$ splits over $\FF_q$ with exact degree pattern $[1, 2, \dots, 2]$ whenever $q \nmid AB(A^r + B^r)$, forcing $\Frob_q^2 = \mathrm{Id}$ on $J_r^-(A,B)[2]$, $\alpha_q(A,B) \in 2\OK_{K_r}$, and a universal factor-of-$2$ sharpening $p < \sqrt{q}$ of the Weil bound whenever $\alpha_q \in p\OK_{K_r} \setminus \{0\}$. Combining this law with Theorem~1.4(2) of Billerey--Chen--Dieulefait--Freitas (\emph{Math.\ Comp.}\ 2025) yields an \emph{unconditional} (zero Big Image Conjecture) $16$-prime forcing theorem on the open $2 \mid ab$ case of $x^7 + y^7 = z^p$: every nontrivial primitive solution satisfies $133{,}457{,}342{,}330 \mid ab$ for all $p \ge 11$ ($p \notin \{13,41,97,293,881\}$) and
+\[
+M_{16} = 495{,}430{,}855{,}357{,}792{,}529{,}189{,}016{,}822{,}498{,}811{,}730 \approx 4.954 \times 10^{35} \mid ab
+\]
+for all $p \ge 71$ (outside at most the single prime $q = p$), eliminating more than $1 - 10^{-31}$ (over $31$ nines) of all locally primitive $2 \mid ab$ residue classes. Conditional extensions to $x^5 + y^5 = z^p$, $x^{11} + y^{11} = z^p$, Sophie Germain primes $q = 2r + 1$, and $q = 3$ for $r \equiv 11 \pmod{12}$ are also established. Both the universal Beal conjecture and the complete $2 \mid ab$ case of $x^7 + y^7 = z^p$ remain open. All core algebraic, simplex, polynomial, and prime-exclusion arguments are formally verified in a zero-dependency Lean~4.35.0 companion ($24$ theorems) alongside standalone PARI/GP and zero-\texttt{assert} Python verifiers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+The generalized Fermat equation
+\begin{equation}\label{eq:beal}
+A^x + B^y = C^z, \qquad A, B, C \in \ZZ_{\ge 2} \text{ pairwise coprime}, \quad x, y, z \in \ZZ_{\ge 3},
+\end{equation}
+is conjectured (the Beal Conjecture; cf.\ Tijdeman--Zagier) to have no solutions. Despite dramatic progress on fixed signatures $(r, s, p)$ via the modular method and Darmon's program, universal results valid simultaneously across \emph{all} variable exponents $x, y, z \ge 3$ remain sparse, and even specific prime-power families such as the $2 \mid ab$ branch of $x^7 + y^7 = z^p$ remain open.
+
+This paper advances both sides of the problem---universal effective $abc$-type exponent bounds for~\eqref{eq:beal} in Part~I, and Darmon-program prime forcing for $x^r + y^r = z^p$ in Part~II---while maintaining complete transparency about both prior art and the remaining open barriers.
+
+\subsection{Prior Art and Context}
+
+On the effective $abc$ side, Stewart and Yu~\cite{SY01} established the landmark unconditional height bound $\log \max(a,b,c) \ll R^{1/3}(\log R)^3$ for coprime $a + b = c$ with radical $R = \rad(abc)$, using Yu's $p$-adic linear forms in logarithms~\cite{Yu07} (explicitly transcribed in~\cite{BK18,GS25}). Recently, Past\'en~\cite{Pas24Sh,Pas24Inv} achieved major breakthroughs via Shimura curve parametrizations:
+\begin{itemize}[leftmargin=1.5em]
+\item In~\cite[Lemma~15.2]{Pas24Sh}, Past\'en observed that $v_2(abc) \ll_\varepsilon R^\varepsilon$ holds unconditionally for every coprime $a + b = c$; since exactly one of $A, B, C$ in~\eqref{eq:beal} is even, this immediately implies $\min(x,y,z) \le R^{o(1)}$.
+\item In~\cite[Theorems~1.4(2), 2.1(ii), 2.5, and~\S5]{Pas24Inv}, Past\'en proved $\log c \le Q \exp(\kappa \sqrt{L l})$ with $Q = \min\{P^+(a), P^+(b), P^+(c)\}$, together with $\prod_{p \mid abc} v_p(abc) \ll_\varepsilon R^{8/3 + \varepsilon}$. Combining Theorems~2.1(ii) and~2.5 via the truncation in~\cite[\S5]{Pas24Inv} yields $v_p(abc) \le \frac{p}{(\log p)^2} \exp(O(\sqrt{L l}))$ for every prime $p \mid abc$, and in particular $\min(x,y,z) \le \exp(O(\sqrt{L l}))$.
+\end{itemize}
+We claim no novelty for $\min(x,y,z) \le \exp(O(\sqrt{L l}))$; rather, we take Past\'en's estimates as our starting point and show how the prime-support geometry of the three powered bases forces sharp improvements on the \emph{median} $\midop(x,y,z)$, the \emph{exponent product} $xyz$, and (in the residual prime-power case) an exponential collapse of the even exponent to $O((\log R)^4)$.
+
+On the Darmon-program side, Darmon~\cite{Dar00} introduced hyperelliptic Frey curves $C_r^-(a,b)$ whose Jacobians $J_r^-(a,b)$ are of $\mathrm{GL}_2$-type over $K_r = \QQ(\zeta_r)^+$. Following Freitas's multi-Frey framework~\cite{Fre15} and the Billerey--Chen--Dieulefait--Freitas multi-Frey resolution of $x^5 + y^5 = z^p$ for $2 \mid z$ or $5 \mid z$~\cite{BCDF19}, Billerey, Chen, Dieulefait, and Freitas achieved major unconditional progress in Parts~I and~II of their series~\cite{BCDF25a,BCDF25b}:
+\begin{itemize}[leftmargin=1.5em]
+\item Part~I~\cite{BCDF25a} proves modularity and resolves $x^{11} + y^{11} = z^n$ under $2 \mid z$ or $11 \mid z$ (Theorems~1.5 and~10.1), and computes the tame $r$-adic conductor exponent $f_{\pp_r} = 2$ for the two-dimensional constituent (Theorem~5.16; see also~\cite{ACIKMM24,CGVT25}).
+\item Part~II~\cite{BCDF25b} completely solves $x^7 + y^7 = 3z^n$ (Theorem~1.2) and proves Theorem~1.4 for $x^7 + y^7 = z^n$: (1)~there are no nontrivial primitive solutions with $2 \nmid ab$ or $7 \mid (a + b)$, and (2)~for every prime $p \notin \{2, 3, 7\}$, any nontrivial primitive solution $(a,b,c)$ to $x^7 + y^7 = z^p$ satisfies
+\begin{equation}\label{eq:bcdf-thm14}
+\bar{\rho}_{J_7^-(a,b),\pp} \simeq \bar{\rho}_{J_7^-(0,1),\pp} \otimes \chi
+\end{equation}
+for a character $\chi : G_{K_7} \to \{\pm 1\}$ of order dividing $2$ and \emph{any choice of prime $\pp$ of $K_7 = \QQ(\zeta_7)^+$ above $p$}.
+\end{itemize}
+Subsequent works have treated $x^{13} + y^{13} = z^n$ under $13 \mid z$ or small $n$~\cite{BDF25}, asymptotic $x^r + y^r = z^p$ with $2 \mid z$~\cite{Moc22}, and $x^2 + y^3 = z^{11}$ under GRH~\cite{FNS20}. Crucially, the $2 \mid ab$ ($7 \nmid a+b$) case of $x^7 + y^7 = z^p$ remains completely open unconditionally (without Darmon's Big Image Conjecture).
+
+\subsection{Statement of Main Results}
+
+Throughout Part~I, let $(A,B,C,x,y,z)$ be a solution to~\eqref{eq:beal}, write $R = \rad(ABC)$, $L = \log R$, $l = \log\log R$, and $C_{\max} = \max(A^x, B^y, C^z)$. By coprimality modulo~$2$, exactly one of $A, B, C$ is even; let $((E,e_E),(O_1,e_1),(O_2,e_2))$ denote the corresponding permutation of $((A,x),(B,y),(C,z))$ with $2 \mid E$ and $O_1, O_2$ odd. Let $k_1 = \omega(O_1) \ge 1$, $k_2 = \omega(O_2) \ge 1$, $k_E = \omega(E) \ge 1$, $P^+(n)$ and $P^-(n)$ denote the largest and smallest prime factors of $n > 1$, and define the even-base remainder ratio
+\[
+r_E \coloneqq \frac{\log\bigl(\rad(E)/P^+(E)\bigr)}{\log R} \in [0, 1).
+\]
+For any $u, v, w \in \RR$, write $\midop(u,v,w) = u + v + w - \min(u,v,w) - \max(u,v,w)$.
+
+\begin{theorem}[Sharp General $(k_1, k_2)$ Exponent Bounds and Unconditional $R^{2/3}$ Product Collapse]\label{thm:A}
+There exists an absolute effective constant $\kappa_0 > 0$ such that every solution to~\eqref{eq:beal} satisfies
+\begin{align}
+\midop(x,y,z) &\le R^{\frac{1 - r_E}{k_1 + k_2 + 1}} \exp\!\bigl((\kappa_0 + o(1))\sqrt{L l}\bigr), \label{eq:thmA-mid}\\
+x y z &\le R^{(1 - r_E)\max\!\left(\frac{1}{\min(k_1,k_2)+2},\, \frac{2}{k_1+k_2+1}\right)} \exp\!\bigl((3\kappa_0 + o(1))\sqrt{L l}\bigr) \label{eq:thmA-prod}
+\end{align}
+as $R \to \infty$, where both linear-programming simplex exponents are algebraically sharp for every $(k_1, k_2) \in \ZZ_{\ge 1}^2$. In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{(Unconditional universal bound)} Across \emph{all} solutions to~\eqref{eq:beal} with no support restriction,
+\[
+\midop(x,y,z) \le R^{1/3} \exp\!\bigl(O(\sqrt{L l})\bigr), \qquad
+x y z \le R^{2/3} \exp\!\bigl(O(\sqrt{L l})\bigr).
+\]
+\item \emph{(Strict collapse for all composite-odd triples)} Whenever $(k_1, k_2) \neq (1, 1)$ (i.e., at least one odd base is not a prime power),
+\[
+\midop(x,y,z) \le R^{1/4} \exp\!\bigl(O(\sqrt{L l})\bigr), \qquad
+x y z \le R^{1/2} \exp\!\bigl(O(\sqrt{L l})\bigr).
+\]
+\item \emph{(Exact residual $(1,1)$ four-condition dichotomy)} If $(k_1, k_2) = (1, 1)$, so $O_1 = p_1^{a_1}$ and $O_2 = p_2^{a_2}$ for distinct odd primes $p_1, p_2$, then both $\max(x,y,z) \le R^{1/4}\exp(O(\sqrt{L l}))$ and $xyz \le R^{1/2}\exp(O(\sqrt{L l}))$ hold unless all four inequalities
+\begin{equation}\label{eq:four-cond}
+p_1 > R^{1/4}, \qquad p_2 > R^{1/4}, \qquad P^+(E) > R^{1/4}, \qquad \frac{\rad(E)}{P^+(E)} < R^{1/4}
+\end{equation}
+hold simultaneously.
+\end{enumerate}
+\end{theorem}
+
+Note that Past\'en's global valuation product bound $\prod_{p \mid ABC} v_p(A^x B^y C^z) \ll_\varepsilon R^{8/3+\varepsilon}$~\cite[Theorem~2.5]{Pas24Inv} gives $e_1^{k_1} e_2^{k_2} e_E^{k_E} \ll_\varepsilon R^{8/3+\varepsilon}$, which directly yields only $xyz \ll_\varepsilon R^{\frac{8}{3\min(k_1, k_2, k_E)}+\varepsilon}$ for unrestricted exponents $(x, y, z)$ (whereas $\frac{8}{3(k_1 + k_2 + k_E)}$ bounds only $\min(x, y, z)$ or a single balanced exponent $x = y = z$). Because $\max(\frac{1}{m+2}, \frac{2}{k_1+k_2+1}) \le \frac{2}{2m+1} < \frac{8}{3m} \le \frac{8}{3\min(k_1,k_2,k_E)}$ for $m = \min(k_1,k_2) \ge 1$, Theorem~\ref{thm:A} strictly beats this $xyz$ bound across \emph{every} $(k_1, k_2, k_E) \in \ZZ_{\ge 1}^3$, and isolates the \emph{exact} residual obstruction preventing universal $(1/4, 1/2)$ exponents: balanced prime-power triples of archetype $p_1^x + p_2^y = (2 P_3^k)^3$ with $p_1 \sim p_2 \sim P_3 \sim R^{1/3}$. Our second theorem attacks this residual $(1,1)$ case directly via two-logarithm $p$-adic bounds.
+
+\begin{theorem}[Residual $(1,1)$ Pure-Polylogarithmic Collapse and $(k_E, q_2, \delta)$ Tradeoff]\label{thm:B}
+Suppose $(A,B,C,x,y,z)$ solves~\eqref{eq:beal} in the residual $(1,1)$ regime $O_1 = p_1^{a_1}$, $O_2 = p_2^{a_2}$ with $k_E = \omega(E) \ge 1$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{(Polylogarithmic even exponent, independent of $k_E$)} Without using Past\'en's Shimura-curve estimates, Bugeaud--Laurent's $2$-adic two-logarithm bound~\cite{BL96} and Stewart--Yu~\cite{SY01} yield
+\begin{equation}\label{eq:polylog4}
+\min(x,y,z) \le e_E \le e_E v_2(E) \le \frac{16}{3(\log 2)^4}(1 + o(1))(\log R)^4 \approx 23.105(1 + o(1))(\log R)^4.
+\end{equation}
+\item \emph{(Polylogarithmic total height via $P^+(E)$)} Independently of Past\'en~\cite{Pas24Inv},
+\begin{equation}\label{eq:polylog-height}
+\log C_{\max} \ll \left(k_E \frac{P^+(E)}{(\log P^+(E))^3} + 1\right)(\log R)^4 \ll P^+(E)(\log R)^5.
+\end{equation}
+\item \emph{(Fixed-$k_E$ pure polylog collapse)} For fixed $k_E = \omega(E) = O(1)$, replacing Past\'en's subexponential factor by $(k_E + 1)$-logarithm Yu~\cite{Yu07} and Matveev~\cite{Mat00} bounds gives $\max(x,y,z) \ll (\log R)^4$ if $k_E = 1$ ($E = 2^m$), and for fixed $k_E \ge 2$:
+\[
+\log C_{\max} \ll_{k_E} R^{(1-r_E)/3}(\log R)^{k_E+3}, \qquad
+x y z \ll_{k_E} R^{2(1-r_E)/3}(\log R)^{2k_E + 10}.
+\]
+\item \emph{(Smallest odd prime $q_2$ and primorial $\delta$ thresholds)} If $k_E \ge 3$ and $q_2 = P^-(E / 2^{v_2(E)})$ satisfies $q_2 \ge R^{1/(4(k_E - 2))}$, then $r_E \ge 1/4$, forcing $\max(x,y,z) \le R^{1/4}\exp(O(\sqrt{L l}))$ and $xyz \le R^{1/2}\exp(O(\sqrt{L l}))$ (pure polylog for fixed $k_E$). If $k_E = (\delta + o(1)) L / l$ grows with $R$, the prime number theorem gives $r_E \ge \delta - o(1)$, strictly beating $(1/4, 1/2)$ for every $\delta > 1/4$ (and yielding $\max(x,y,z) \le R^{1/4+o(1)}$, $xyz \le R^{1/2+o(1)}$ at $\delta = 1/4$). Conversely, when $r_E = o(1)$, the simplex exponents $(1/3, 2/3)$ are sharp.
+\end{enumerate}
+\end{theorem}
+
+Turning to Part~II, for any odd prime $r = 2g + 1 \ge 3$, let $D_r(x, p) \in \ZZ[x, p]$ denote the monic Dickson polynomial defined by $D_r(u + v, uv) = u^r + v^r$, and let
+\begin{equation}\label{eq:darmon-poly}
+F_r^-(x; A, B) \coloneqq D_r(x, -AB) + A^r - B^r \in \ZZ[x]
+\end{equation}
+be the Darmon--Kraus polynomial defining the genus-$g$ hyperelliptic curve $C_r^-(A,B) : y^2 = F_r^-(x; A, B)$ with Jacobian $J_r^-(A,B)$ of $\mathrm{GL}_2$-type over $K_r = \QQ(\zeta_r)^+$. (Note that $F_r^-(x; A, B)$ equals $C_r(B, A)$ in the sign convention of~\cite{BCDF25b}; since $F_r^-(-x; B, A) = -F_r^-(x; A, B)$, swapping $(A, B)$ replaces $C_r^-(A, B)$ by its quadratic twist by $-1$, which leaves Theorem~\ref{thm:D} unchanged because $q \equiv 1 \pmod 4$ and all nonzero residues mod~$q$ are swept.) For any prime $q \equiv -1 \pmod r$ of good reduction (i.e., $q \nmid AB(A^r + B^r)$), $q$ splits completely in $K_r$, and $\Frob_q$ acts on $J_r^-(A,B)_{\FF_q}$ with real-multiplication trace $\alpha_q(A,B) \in \OK_{K_r}$ whose characteristic polynomial is $Q_q(u) = \prod_{\sigma : K_r \hookrightarrow \RR} (u - \sigma(\alpha_q)) \in \ZZ[u]$.
+
+\begin{theorem}[Universal All-Odd-$r$ Splitting, $2$-Divisibility, and Strict $p < \sqrt{q}$ Weil Law]\label{thm:C}
+Let $r = 2g + 1 \ge 3$ be any odd prime, let $q \equiv -1 \pmod r$ be a prime, and let $A, B \in \FF_q$ satisfy $q \nmid AB(A^r + B^r)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Over $\FF_q$, the polynomial $F_r^-(x; A, B)$ has the exact factorization
+\[
+F_r^-(x; A, B) = (x - (B - A)) \prod_{j=1}^{g} g_j(x), \qquad
+g_j(x) = x^2 - t_j(B - A)x + \bigl(A^2 + B^2 - (t_j^2 - 2)AB\bigr),
+\]
+where $t_j = \zeta_r^j + \zeta_r^{-j} \in \FF_q$. Each quadratic factor has discriminant $\disc(g_j) = (A + B)^2 (t_j^2 - 4)$, which is a non-square in $\FF_q^\times$; hence $F_r^-(x; A, B)$ has exact degree pattern $[1, 2, 2, \dots, 2]$ over $\FF_q$.
+\item Consequently, $\Frob_q^2 = \mathrm{Id}$ on $J_r^-(A,B)[2]$, forcing $\alpha_q(A,B) \in 2\OK_{K_r}$ identically. In particular, $2^g \mid \Nm_{K_r/\QQ}(\alpha_q(A,B))$, and whenever $2$ is inert in $K_r$, $g \mid v_2(\Nm_{K_r/\QQ}(\alpha_q(A,B)))$.
+\item If $p$ is an odd prime such that $\alpha_q(A,B) \in p\OK_{K_r} \setminus \{0\}$, then $\alpha_q(A,B) \in 2p\OK_{K_r} \setminus \{0\}$ and
+\begin{equation}\label{eq:weil-sqrtq}
+p < \sqrt{q}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:C} sharpens the naive Weil bound $p < 2\sqrt{q}$ by a universal factor of~$2$ (reducing the $q$-threshold by $4\times$) across \emph{all} odd primes $r \ge 3$. Applied to~\eqref{eq:bcdf-thm14} on the open $2 \mid ab$ branch of $x^7 + y^7 = z^p$, it eliminates \emph{every} good-reduction prime $p \ge 11$ across all $14$ primes $q \equiv 13 \pmod{28}$ up to $q \le 937$.
+
+\begin{theorem}[Unconditional $16$-Prime Forcing on Open $x^7 + y^7 = z^p$]\label{thm:D}
+Let $p \notin \{2, 3, 7\}$ be a prime, and let $(a, b, c) \in \ZZ^3$ be any nontrivial primitive solution to $x^7 + y^7 = z^p$. Unconditionally (assuming no modularity, irreducibility, or Big Image conjecture beyond~\cite[Theorem~1.4]{BCDF25b}), we have $2 \mid ab$, $7 \nmid (a + b)$, and:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Set $S_7 = \{2, 5, 13, 41, 97, 293, 881\}$ and $M_7 = \prod_{q \in S_7} q = 133{,}457{,}342{,}330$. For every prime $p \ge 11$, every prime $q \in S_7 \setminus \{p\}$ divides $ab$; in particular, $M_7 \mid ab$ for all $p \ge 11$ with $p \notin \{13, 41, 97, 293, 881\}$.
+\item Set $S_{16} = \{2, 5, 13, 41, 97, 181, 293, 349, 433, 461, 601, 769, 797, 853, 881, 937\}$ and
+\[
+M_{16} = \prod_{q \in S_{16}} q = 495{,}430{,}855{,}357{,}792{,}529{,}189{,}016{,}822{,}498{,}811{,}730 \approx 4.954 \times 10^{35}.
+\]
+For every prime $p \ge 71$, every prime $q \in S_{16} \setminus \{p\}$ divides $ab$; in particular, $M_{16} \mid ab$ for all primes $p \ge 71$ outside the twelve primes $97$, $181$, $293$, $349$, $433$, $461$, $601$, $769$, $797$, $853$, $881$, $937$, and $(M_{16}/p) \mid ab$ if $p$ is one of these twelve primes.
+\item Among locally primitive pairs $(a,b)$ with $2 \mid ab$, the exact fraction surviving $M_7 \mid ab$ is $1/D_6 = 1 / 1{,}400{,}846{,}643 < 7.14 \times 10^{-10}$, and the exact fraction surviving $M_{16} \mid ab$ is
+\[
+\frac{1}{D_{15}} = \frac{1}{10{,}354{,}820{,}789{,}825{,}048{,}661{,}061{,}611{,}799{,}125} < 9.66 \times 10^{-32},
+\]
+eliminating over $31$ nines of all locally primitive $2 \mid ab$ residue classes modulo $M_{16}$.
+\end{enumerate}
+\end{theorem}
+
+We also establish conditional forcing extensions under the residual CM congruence hypothesis
+\begin{equation}\label{eq:cm-hyp}
+\mathrm{(CM}_{r,p}\mathrm{)}: \qquad \bar{\rho}_{J_r^-(a,b),\pp} \simeq \bar{\rho}_{J_r^-(0,1),\pp} \otimes \chi_{\pp}
+\quad \text{for every } \pp \mid p \text{ of } K_r
+\end{equation}
+(with $\chi_{\pp}^2 = 1$), covering $x^5 + y^5 = z^p$, $x^{11} + y^{11} = z^p$, Sophie Germain primes $q = 2r + 1$, and $q = 3$ across the density-$1/4$ prime family $r \equiv 11 \pmod{12}$ (Theorem~\ref{thm:E} in Section~\ref{sec:extensions}).
+
+\section{Effective \texorpdfstring{$abc$}{abc}-for-Powers: Proof of Theorem~\ref{thm:A}}\label{sec:part1-thmA}
+
+\subsection{Parity Permutation and Discrete Radical Inequality}
+
+\begin{lemma}[Parity Permutation and $2$-Adic Squaring]\label{lem:parity}
+For any pairwise coprime $A, B, C \ge 2$ and $x, y, z \ge 1$ with $A^x + B^y = C^z$, there is a unique permutation $((E,e_E),(O_1,e_1),(O_2,e_2))$ of $((A,x),(B,y),(C,z))$ (up to swapping $(O_1,e_1)$ and $(O_2,e_2)$) with $2 \mid E$ and $O_1, O_2$ odd. It preserves $ABC$, $xyz$, $\min(x,y,z)$, and $\midop(x,y,z)$, satisfies $O_1^{2e_1} \neq O_2^{2e_2}$, and satisfies
+\[
+2^{e_E v_2(E) + 1} \;\big|\; \bigl(O_1^{2e_1} - O_2^{2e_2}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $A^x \equiv A \pmod 2$ for $x \ge 1$, the congruence $A + B \equiv C \pmod 2$ together with pairwise coprimality forces exactly one of $A, B, C$ to be even. In all three cases $O_1^{e_1} \pm O_2^{e_2} = \pm E^{e_E}$, we have $O_1^{2e_1} - O_2^{2e_2} = (O_1^{e_1} - O_2^{e_2})(O_1^{e_1} + O_2^{e_2})$. One factor is $\pm E^{e_E}$ (divisible by $2^{e_E v_2(E)}$), while the other is a sum or difference of two odd integers (divisible by~$2$). Finally, $O_1^{2e_1} = O_2^{2e_2}$ would imply $O_1^{e_1} = O_2^{e_2}$, impossible by coprimality and $O_1, O_2 \ge 2$.
+\end{proof}
+
+\begin{lemma}[Discrete General-$(k_1, k_2)$ Radical Inequality]\label{lem:rad-ineq}
+Write $p_i = P^-(O_i)$, $P_i = P^+(O_i)$, $k_i = \omega(O_i) \ge 1$ for $i \in \{1, 2\}$, $P_E = P^+(E)$, and $R_{E,\mathrm{rem}} = \rad(E)/P_E$. Then
+\begin{equation}\label{eq:rad-ineq}
+\bigl(p_1^{k_1 - 1} P_1\bigr)\bigl(p_2^{k_2 - 1} P_2\bigr) \bigl(P_E R_{E,\mathrm{rem}}\bigr) \le R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $O_1, O_2, E$ are pairwise coprime, $R = \rad(O_1)\rad(O_2)\rad(E)$. For each $i \in \{1, 2\}$, the $k_i - 1$ primes dividing $O_i$ other than $P_i$ are each at least $p_i$, so $p_i^{k_i - 1} P_i \le \rad(O_i)$ (proved by list induction in Lean Theorem~3). Multiplying by $\rad(E) = P_E R_{E,\mathrm{rem}}$ gives~\eqref{eq:rad-ineq}.
+\end{proof}
+
+\subsection{Past\'en's Estimates and Exact Cutoff Optimization}
+
+We invoke two estimates from Past\'en~\cite{Pas24Inv}:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textbf{Height bound~\cite[Theorem~1.4(2)]{Pas24Inv}:} With $Q = \min(P_1, P_2, P_E)$, there is an absolute constant $\kappa_1 > 0$ such that
+\begin{equation}\label{eq:pasten-14}
+\log C_{\max} \le Q \exp\!\bigl(\kappa_1 \sqrt{L l}\bigr).
+\end{equation}
+\item \textbf{Local $p$-adic valuation bound~\cite[Theorems~2.1(ii), 2.5, and~\S5]{Pas24Inv}:} For any prime $p \mid ABC$, let $Z^e \in \{E^{e_E}, O_1^{e_1}, O_2^{e_2}\}$ be the term divisible by $p$, and let $U, V$ be the other two terms. Then $p^{e v_p(Z)} \mid (U^2 - V^2)$ with $U^2 \neq V^2$ and $p \nmid UV$. By~\cite[Theorem~2.5]{Pas24Inv}, $\prod_{q \mid UV} v_q(UV) \ll_\varepsilon R^{8/3 + \varepsilon}$. Choosing a valuation cutoff $T = \exp(c \sqrt{L l})$, at most $m \le (\frac{8}{3} + o(1)) L / \log T$ primes dividing $UV$ satisfy $v_q(UV) > T$. Grouping all primes with $v_q(UV) \le T$ into one rational factor $u_0$ of logarithmic height $h(u_0) \le T L$, and keeping the $m$ large-valuation primes individually (whose logarithmic heights satisfy $\prod_{j=1}^m \log q_j \le (L/m)^m$ by AM--GM),~\cite[Theorem~2.1(ii)]{Pas24Inv} yields
+\[
+\log\!\bigl(h(u_0) \textstyle\prod_{j=1}^m h(q_j)\bigr)
+\le \bigl(c + o(1)\bigr)\sqrt{L l} + \Bigl(\frac{8}{3c} + o(1)\Bigr)\sqrt{\frac{L}{l}} \cdot \Bigl(\frac{1}{2} + o(1)\Bigr) l
+= \Bigl(c + \frac{4}{3c} + o(1)\Bigr)\sqrt{L l}.
+\]
+The elementary identity $(3x^2 + 4y^2)^2 - 48 x^2 y^2 = (3x^2 - 4y^2)^2 \ge 0$ (Lean Theorem~10) shows that $c + \frac{4}{3c}$ is uniquely minimized at $c^* = 2/\sqrt{3}$ with minimum $4/\sqrt{3} \approx 2.3094$, giving for \emph{every} prime $p \mid ABC$:
+\begin{equation}\label{eq:pasten-vp}
+e v_p(Z) \le v_p\bigl((U/V)^2 - 1\bigr) \le \frac{p}{(\log p)^2} \exp\!\Bigl(\Bigl(\frac{4}{\sqrt{3}} + o(1)\Bigr)\sqrt{L l}\Bigr).
+\end{equation}
+\end{enumerate}
+
+Applying~\eqref{eq:pasten-vp} to $p = 2 \mid E$, $p = p_1 \mid O_1$, and $p = p_2 \mid O_2$, and applying~\eqref{eq:pasten-14} to $e_i \le (\log C_{\max})/\log 3$ for $i \in \{1, 2\}$, we obtain with $\kappa_0 = \max(\kappa_1, 4/\sqrt{3})$, $U_1 = \min(p_1, Q)$, and $U_2 = \min(p_2, Q)$:
+\begin{equation}\label{eq:three-exps}
+e_E \le \exp\!\bigl((\kappa_0 + o(1))\sqrt{L l}\bigr), \qquad
+e_1 \le U_1 \exp\!\bigl((\kappa_0 + o(1))\sqrt{L l}\bigr), \qquad
+e_2 \le U_2 \exp\!\bigl((\kappa_0 + o(1))\sqrt{L l}\bigr).
+\end{equation}
+
+\subsection{Exact Simplex Optimization and Proof of Theorem~\ref{thm:A}}
+
+Set $a_i = \frac{\log p_i}{L}$, $A_i = \frac{\log P_i}{L}$, $B = \frac{\log P_E}{L}$, $q = \min(A_1, A_2, B)$, $u_1 = \min(a_1, q)$, and $u_2 = \min(a_2, q)$. Taking logarithms in~\eqref{eq:rad-ineq} yields the linear simplex constraint
+\begin{equation}\label{eq:simplex}
+(k_1 - 1) a_1 + A_1 + (k_2 - 1) a_2 + A_2 + B + r_E \le 1,
+\end{equation}
+with $0 \le a_i \le A_i$ ($a_i = A_i$ when $k_i = 1$) and $B \ge 0$.
+
+\begin{proposition}[Exact $(k_1, k_2)$ Simplex Extrema]\label{prop:simplex}
+For all integers $k_1, k_2 \ge 1$ and all nonnegative reals $(a_1, A_1, a_2, A_2, B, r_E)$ satisfying~\eqref{eq:simplex},
+\begin{align}
+\min(u_1, u_2) &\le \frac{1 - r_E}{k_1 + k_2 + 1}, \label{eq:simplex-mid}\\
+u_1 + u_2 &\le (1 - r_E) \max\!\left(\frac{1}{\min(k_1, k_2) + 2},\; \frac{2}{k_1 + k_2 + 1}\right). \label{eq:simplex-prod}
+\end{align}
+Moreover, equality is attained in~\eqref{eq:simplex-mid} at the symmetric vertex $a_1 = A_1 = a_2 = A_2 = B = \frac{1 - r_E}{k_1 + k_2 + 1}$, and equality is attained in~\eqref{eq:simplex-prod} at either this vertex or (when $k_2 \ge 2$) the asymmetric vertex $a_2 = 0$, $a_1 = A_1 = A_2 = B = \frac{1 - r_E}{k_1 + 2}$.
+\end{proposition}
+
+\begin{proof}
+Let $m = \min(u_1, u_2)$. Since $m \le a_1, a_2, A_1, A_2, B$ and $k_1 - 1, k_2 - 1 \ge 0$,~\eqref{eq:simplex} immediately gives $(k_1 + k_2 + 1) m = (k_1 - 1)m + m + (k_2 - 1)m + m + m \le 1 - r_E$, proving~\eqref{eq:simplex-mid}.
+
+For~\eqref{eq:simplex-prod}, by symmetry assume $k_1 \le k_2$. Since $u_i \le a_i$ and $\max(u_1, u_2) \le q \le A_1, A_2, B$,~\eqref{eq:simplex} implies
+\[
+(k_1 - 1) u_1 + (k_2 - 1) u_2 + 3 \max(u_1, u_2) \le 1 - r_E.
+\]
+\emph{Case 1: $u_2 \le u_1$.} Then $(k_1 + 2) u_1 + (k_2 - 1) u_2 \le 1 - r_E$. If $k_1 + 2 \le k_2 - 1$, then $(k_1 + 2)(u_1 + u_2) \le (k_1 + 2)u_1 + (k_2 - 1)u_2 \le 1 - r_E$. Otherwise $k_1 + 2 > k_2 - 1$, and the exact identity
+\[
+2\bigl((k_1 + 2)u_1 + (k_2 - 1)u_2\bigr) - (k_1 + k_2 + 1)(u_1 + u_2) = \bigl((k_1 + 2) - (k_2 - 1)\bigr)(u_1 - u_2) \ge 0
+\]
+yields $(k_1 + k_2 + 1)(u_1 + u_2) \le 2(1 - r_E)$.
+
+\emph{Case 2: $u_1 < u_2$.} Then $(k_1 - 1) u_1 + (k_2 + 2) u_2 \le 1 - r_E$. Since $(k_2 + 2) - (k_1 - 1) = (k_2 - k_1) + 3 > 0$, the dual identity
+\[
+2\bigl((k_1 - 1)u_1 + (k_2 + 2)u_2\bigr) - (k_1 + k_2 + 1)(u_1 + u_2) = \bigl((k_2 + 2) - (k_1 - 1)\bigr)(u_2 - u_1) \ge 0
+\]
+gives $(k_1 + k_2 + 1)(u_1 + u_2) \le 2(1 - r_E)$. Direct substitution verifies both attainability vertices (formalized universally over $\ZZ$ in Lean Theorems~5--8).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Checking all six orderings of nonnegative $e_E, e_1, e_2$ (Lean Theorem~2) yields $\midop(e_E, e_1, e_2) \le \max(e_E, \min(e_1, e_2))$. Combining this with Lemma~\ref{lem:parity},~\eqref{eq:three-exps}, and Proposition~\ref{prop:simplex} gives~\eqref{eq:thmA-mid} and~\eqref{eq:thmA-prod}.
+
+For~(i), $\min(k_1, k_2) \ge 1$ and $k_1 + k_2 + 1 \ge 3$, so $\frac{1}{\min(k_1,k_2)+2} \le \frac{1}{3} < \frac{2}{3}$ and $\frac{2}{k_1+k_2+1} \le \frac{2}{3}$, giving $xyz \le R^{2/3}\exp(O(\sqrt{L l}))$ unconditionally. For~(ii), whenever $k_1 + k_2 \ge 3$, we have $k_1 + k_2 + 1 \ge 4$ and $\min(k_1,k_2) + 2 \ge 3$, so $\frac{1}{k_1+k_2+1} \le \frac{1}{4}$ and $\max(\frac{1}{\min(k_1,k_2)+2}, \frac{2}{k_1+k_2+1}) \le \frac{1}{2}$. For~(iii), when $(k_1, k_2) = (1, 1)$ we have $a_1 = A_1$, $a_2 = A_2$, $u_1 = u_2 = q = \min(a_1, a_2, B)$, and $a_1 + a_2 + B + r_E \le 1$. If $q > 1/4$, then necessarily $a_1 > 1/4$, $a_2 > 1/4$, $B > 1/4$, and $r_E \le 1 - (a_1 + a_2 + B) < 1/4$ (Lean Theorem~9); otherwise $q \le 1/4$ and both $e_1, e_2 \le R^{1/4}\exp(O(\sqrt{L l}))$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact sharp exponents in Theorem~\ref{thm:A} for $r_E = 0$ across all $15$ pairs $1 \le k_1 \le k_2 \le 5$, showing the active maximizing vertex (A: symmetric; B: asymmetric) and comparison with the direct $xyz$ exponent $\frac{8}{3\min(k_1, k_2, k_E)}$ of Past\'en~\cite[Theorem~2.5]{Pas24Inv} at $k_E = 2$.}
+\label{tab:k1k2}
+\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(k_1, k_2)$ & $\midop$ exp. & $xyz$ exp. & Vertex & vs.\ $(\tfrac{1}{3}, \tfrac{2}{3})$ & vs.\ $(\tfrac{1}{4}, \tfrac{1}{2})$ & Thm.~2.5 $xyz$ ($k_E=2$) \\
+\midrule
+$(1, 1)$ & $1/3 \approx 0.3333$ & $2/3 \approx 0.6667$ & A & Residual & 4-cond.\ dich. & $8/3 \approx 2.6667$ \\
+$(1, 2)$ & $1/4 = 0.2500$ & $1/2 = 0.5000$ & A & Beats & Tight $(1/4, 1/2)$ & $8/3 \approx 2.6667$ \\
+$(1, 3)$ & $1/5 = 0.2000$ & $2/5 = 0.4000$ & A & Beats & Strictly & $8/3 \approx 2.6667$ \\
+$(1, 4)$ & $1/6 \approx 0.1667$ & $1/3 \approx 0.3333$ & A \& B & Beats & Strictly & $8/3 \approx 2.6667$ \\
+$(1, 5)$ & $1/7 \approx 0.1429$ & $1/3 \approx 0.3333$ & B & Beats & Strictly & $8/3 \approx 2.6667$ \\
+$(2, 2)$ & $1/5 = 0.2000$ & $2/5 = 0.4000$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(2, 3)$ & $1/6 \approx 0.1667$ & $1/3 \approx 0.3333$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(2, 4)$ & $1/7 \approx 0.1429$ & $2/7 \approx 0.2857$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(2, 5)$ & $1/8 = 0.1250$ & $1/4 = 0.2500$ & A \& B & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(3, 3)$ & $1/7 \approx 0.1429$ & $2/7 \approx 0.2857$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(3, 4)$ & $1/8 = 0.1250$ & $1/4 = 0.2500$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(3, 5)$ & $1/9 \approx 0.1111$ & $2/9 \approx 0.2222$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(4, 4)$ & $1/9 \approx 0.1111$ & $2/9 \approx 0.2222$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(4, 5)$ & $1/10 = 0.1000$ & $1/5 = 0.2000$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+$(5, 5)$ & $1/11 \approx 0.0909$ & $2/11 \approx 0.1818$ & A & Beats & Strictly & $4/3 \approx 1.3333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Residual \texorpdfstring{$(1,1)$}{(1,1)} Case: Proof of Theorem~\ref{thm:B}}\label{sec:part1-thmB}
+
+Suppose now that $(k_1, k_2) = (1, 1)$, so $p_1^{a_1 e_1} \pm p_2^{a_2 e_2} = \pm E^{e_E}$ with $p_1, p_2$ distinct odd primes and $2 \mid E$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\emph{Part~(i).} By Lemma~\ref{lem:parity}, $e_E v_2(E) + 1 \le v_2((p_1^2)^{a_1 e_1} - (p_2^2)^{a_2 e_2})$ with $(p_1^2)^{a_1 e_1} \neq (p_2^2)^{a_2 e_2}$. Since $p_1^2 \equiv p_2^2 \equiv 1 \pmod 8$, we apply Bugeaud--Laurent's $p$-adic two-logarithm bound~\cite[Corollary~1, p.~316]{BL96} at $p = 2$ with $D = 1$, $f = 1$, $g = 1$, $A_i = \max(\log p_i^2, \log 2) = 2\log p_i$, and $b' = \frac{a_1 e_1}{2\log p_2} + \frac{a_2 e_2}{2\log p_1}$:
+\[
+v_2\bigl((p_1^2)^{a_1 e_1} - (p_2^2)^{a_2 e_2}\bigr)
+\le \frac{24 \cdot 2 \cdot 1}{(2 - 1)(\log 2)^4} (2\log p_1)(2\log p_2) H^2
+= \frac{192}{(\log 2)^4} (\log p_1)(\log p_2) H^2,
+\]
+where $H = \max\{\log b' + \log\log 2 + 0.4,\, 10\log 2,\, 10\}$. Notice $192/(\log 2)^4 = 831.7623\dots < 832$. By Stewart--Yu~\cite[Theorem~1]{SY01}, $\log C_{\max} \ll R^{1/3}(\log R)^3$, whence
+\[
+b' \le \frac{\log C_{\max}}{(\log p_1)(\log p_2)} \le \log C_{\max} \ll R^{1/3}(\log R)^3
+\implies H \le \Bigl(\frac{1}{3} + o(1)\Bigr) L.
+\]
+Since $\log p_1 + \log p_2 \le L$, the AM--GM folding inequality $36 (\log p_1)(\log p_2) H^2 \le L^4$ (Lean Theorem~11) yields
+\[
+e_E v_2(E) \le \frac{192}{36 (\log 2)^4}(1 + o(1)) L^4 = \frac{16}{3(\log 2)^4}(1 + o(1)) L^4 \approx 23.1045 (1 + o(1)) L^4,
+\]
+independent of $k_E = \omega(E)$. At $R = 10^{100}$ (resp.\ $R = 10^{1000}$), this improves upon $\exp(\frac{4}{\sqrt{3}}\sqrt{L l})$ by $24.68$ (resp.\ $119.10$) orders of magnitude.
+
+\emph{Part~(ii).} For every odd prime $q \mid E$, applying~\cite[Corollary~1]{BL96} at $q$ (with $g \le q - 1$, $A_i = \max(2\log p_i, \log q) \le 2L$, and $H_q \ll L$) gives
+\[
+e_E v_q(E) \le v_q\bigl((p_1^2)^{a_1 e_1} - (p_2^2)^{a_2 e_2}\bigr)
+\ll \frac{q(q - 1)}{(q - 1)(\log q)^4} L^4 = \frac{q}{(\log q)^4} L^4.
+\]
+Multiplying by $\log q$ and summing over all $q \mid E$ (noting $x/(\log x)^3$ is increasing for $x > e^3$ and $O(1)$ for $x \le e^3$), together with part~(i) for $q = 2$, gives
+\[
+\log(E^{e_E}) = \sum_{q \mid E} e_E v_q(E) \log q
+\ll \left(k_E \frac{P^+(E)}{(\log P^+(E))^3} + 1\right) L^4.
+\]
+If $E^{e_E} \ge \frac{1}{2} C_{\max}$, we are done. Otherwise $C_{\max} = \max(p_1^{a_1 e_1}, p_2^{a_2 e_2})$ and $|p_1^{a_1 e_1} - p_2^{a_2 e_2}| = E^{e_E}$, so the Archimedean two-logarithm form $\Lambda_\infty = a_1 e_1 \log p_1 - a_2 e_2 \log p_2 \neq 0$ satisfies $|\Lambda_\infty| \le 2 E^{e_E} / C_{\max}$. By Laurent's two-logarithm bound~\cite{Lau08}, $-\log|\Lambda_\infty| \ll (\log p_1)(\log p_2)(\log\max(a_1 e_1, a_2 e_2))^2 \ll L^4$, whence $\log C_{\max} \le \log(E^{e_E}) + O(L^4)$, establishing~\eqref{eq:polylog-height} (and $k_E \ll L/l$ yields $\ll P^+(E) L^5$).
+
+\emph{Part~(iii).} If $k_E = 1$, then $E = 2^m$ has $P^+(E) = 2$, so~\eqref{eq:polylog-height} immediately yields $\log C_{\max} \ll L^4$ and $\max(x,y,z) \ll L^4$. For fixed $k_E \ge 2$, applying Yu's $(k_E + 1)$-logarithm $p_1$-adic bound~\cite{Yu07,GS25} to $(p_2^{a_2 e_2} / E^{e_E})^2 - 1$ gives $a_1 e_1 \ll_{k_E} p_1 L^{k_E + 2}$, hence $a_1 e_1 \log p_1 \ll_{k_E} p_1 L^{k_E + 3}$. If $p_1^{a_1 e_1} < \frac{1}{2} C_{\max}$, Matveev's $(k_E + 1)$-logarithm Archimedean bound~\cite{Mat00} applied to $a_2 e_2 \log p_2 - \sum_{q \mid E} e_E v_q(E) \log q$ yields $\log C_{\max} - a_1 e_1 \log p_1 \ll_{k_E} L^{k_E + 2}$. Thus $\log C_{\max} \ll_{k_E} p_1 L^{k_E + 3}$; by symmetry $\log C_{\max} \ll_{k_E} p_2 L^{k_E + 3}$; and by part~(ii) $\log C_{\max} \ll_{k_E} P^+(E) L^4$. Taking the minimum over $\{p_1, p_2, P^+(E)\}$ and using $p_1 p_2 P^+(E) R_{E,\mathrm{rem}} \le R$ gives $\log C_{\max} \ll_{k_E} R^{(1-r_E)/3} L^{k_E+3}$. Combining $\max(e_1, e_2) \le (\log C_{\max})/\log 3$ with $e_E \ll L^4$ yields $xyz \ll_{k_E} R^{2(1-r_E)/3} L^{2k_E + 10}$.
+
+\emph{Part~(iv).} For $k_E \ge 3$, the $k_E - 1$ odd primes dividing $E$ satisfy $2 q_2^{k_E - 2} P^+(E) \le \rad(E)$ (Lean Theorem~12), so $r_E \ge (k_E - 2)(\log q_2)/L$. Hence $q_2 \ge R^{1/(4(k_E - 2))}$ forces $r_E \ge 1/4$ and $(1 - r_E)/3 \le 1/4$. For growing $k_E = (\delta + o(1))L/l$, the product of the first $k_E - 1$ primes satisfies $\log(\rad(E)/P^+(E)) \ge \vartheta(p_{k_E - 1}) = (1 + o(1)) k_E \log k_E = (\delta + o(1)) L$, so $r_E \ge \delta - o(1)$, whence $(1 - r_E)/3 < 1/4$ for every $\delta > 1/4$ (strictly beating $(1/4, 1/2)$ for all sufficiently large $R$, while $\delta = 1/4$ yields $(1 - r_E)/3 \le 1/4 + o(1)$, i.e., $R^{1/4 + o(1)}$ and $R^{1/2 + o(1)}$). Sharpness at $r_E = o(1)$ holds at $a_1 = a_2 = B = 1/3$ (Lean Theorem~13).
+\end{proof}
+
+\section{Universal All-Odd-\texorpdfstring{$r$}{r} Splitting and Weil Law: Proof of Theorem~\ref{thm:C}}\label{sec:part2-thmC}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\emph{Part~(i).} Let $\zeta \in \FF_{q^2}$ be a primitive $r$-th root of unity; since $q \equiv -1 \pmod r$, we have $\zeta^q = \zeta^{-1}$ and $t_j = \zeta^j + \zeta^{-j} \in \FF_q$ for $1 \le j \le g = (r - 1)/2$. Writing $x = u + v$ with $uv = -AB$, the defining Dickson identity $D_r(u + v, uv) = u^r + v^r$ yields
+\[
+F_r^-(x; A, B) = u^r + v^r + A^r - B^r.
+\]
+For each $j \in \ZZ/r\ZZ$, setting $u_j = \zeta^j B$ and $v_j = -\zeta^{-j} A$ gives $u_j v_j = -AB$ and $u_j^r + v_j^r = B^r - A^r$, so the $r$ roots of $F_r^-(x; A, B)$ in $\FF_{q^2}$ are precisely
+\[
+\rho_j = \zeta^j B - \zeta^{-j} A \qquad (j \in \ZZ/r\ZZ).
+\]
+In particular, $\rho_0 = B - A \in \FF_q$ (formalized universally in Lean Theorem~15; note that $F_r^-(A - B; A, B) = 2(A^r - B^r) \neq 0$ in general). Because $q \nmid (A^r + B^r)$, the roots $\rho_j$ are pairwise distinct since $\disc_x(F_r^-) = (-1)^g r^r (A^r + B^r)^{r-1}$ (verified symbolically for $r = 3, 5, 7$ in PARI/GP).
+
+Now $\Frob_q(\rho_j) = \zeta^{-j} B - \zeta^j A = \rho_{-j}$. Pairing $\rho_j$ with $\rho_{-j}$ for $1 \le j \le g$ produces $g$ quadratic factors $g_j(x) = (x - \rho_j)(x - \rho_{-j}) \in \FF_q[x]$ with
+\[
+\rho_j + \rho_{-j} = t_j(B - A), \qquad
+\rho_j \rho_{-j} = A^2 + B^2 - (\zeta^{2j} + \zeta^{-2j})AB = A^2 + B^2 - (t_j^2 - 2)AB.
+\]
+The universal ring identity (Lean Theorem~16)
+\[
+\disc(g_j) = (B - A)^2 t_j^2 - 4\bigl(A^2 + B^2 - AB(t_j^2 - 2)\bigr) = (A + B)^2 (t_j^2 - 4)
+\]
+gives $\disc(g_j) = (A + B)^2 (\zeta^j - \zeta^{-j})^2$. Since $q$ is odd and $\zeta^{2j} \neq 1$, we have $\Frob_q(\zeta^j - \zeta^{-j}) = -(\zeta^j - \zeta^{-j}) \neq \zeta^j - \zeta^{-j}$, so $\zeta^j - \zeta^{-j} \notin \FF_q$, which means $t_j^2 - 4$ is a \emph{non-square} in $\FF_q^\times$. Since $(A + B) \mid (A^r + B^r)$ and $q \nmid (A^r + B^r)$, we have $A + B \not\equiv 0 \pmod q$, so every $g_j(x)$ is irreducible over $\FF_q$ and $F_r^-(x; A, B)$ has exact degree pattern $[1, 2, \dots, 2]$.
+
+\emph{Part~(ii).} The $2$-torsion group $J_r^-(A,B)[2]$ over $\overline{\FF}_q$ is generated by the divisors $[P_j] - [\infty]$ for the Weierstrass points $P_j = (\rho_j, 0)$. Since $\Frob_q$ fixes $P_0$ and $\infty$ and transposes $P_j \leftrightarrow P_{-j}$ for $1 \le j \le g$, the involution $\Frob_q$ satisfies $\Frob_q^2 = \mathrm{Id}$ on $J_r^-(A,B)[2]$. For every prime ideal $\qq_2 \mid 2$ of $K_r$, restricting to the $2$-dimensional $\OK_{K_r}/\qq_2$-subspace $J_r^-(A,B)[\qq_2] \subseteq J_r^-(A,B)[2]$ shows that every eigenvalue of $\Frob_q$ on $J_r^-(A,B)[\qq_2]$ equals $1$. Hence its characteristic polynomial satisfies
+\[
+X^2 - \alpha_q(A,B) X + q \equiv (X - 1)^2 \equiv X^2 + 1 \pmod{\qq_2},
+\]
+forcing $\alpha_q(A,B) \equiv 0 \pmod{\qq_2}$ for every $\qq_2 \mid 2$. Because $\disc(K_r) = r^{(r-3)/2}$ is odd, $2$ is unramified in $K_r$, so $\bigcap_{\qq_2 \mid 2} \qq_2 = 2\OK_{K_r}$ and therefore $\alpha_q(A,B) \in 2\OK_{K_r}$. Taking norms gives $2^g \mid \Nm_{K_r/\QQ}(\alpha_q)$; when $2$ is inert in $K_r$, $\Nm(2^k) = (2^g)^k$ forces $g \mid v_2(\Nm(\alpha_q))$ (Lean Theorem~21 for $g = 3$).
+
+\emph{Part~(iii).} If $p$ is an odd prime with $\alpha_q \in p\OK_{K_r} \setminus \{0\}$, then $\alpha_q \in 2\OK_{K_r} \cap p\OK_{K_r} = 2p\OK_{K_r} \setminus \{0\}$, so $|\Nm_{K_r/\QQ}(\alpha_q)| \ge (2p)^g$. By the Weil bound on the $g$-dimensional abelian variety $J_r^-(A,B)_{\FF_q}$, every real conjugate satisfies $|\sigma(\alpha_q)| \le 2\sqrt{q}$. Equality $|\sigma(\alpha_q)| = 2\sqrt{q}$ would place $\sqrt{q} \in K_r$, impossible since $q$ ramifies in $\QQ(\sqrt{q})$ whereas $K_r$ is unramified outside $r$ and $q \equiv -1 \pmod r \implies q \neq r$. Hence $|\Nm(\alpha_q)| < (2\sqrt{q})^g$ strictly, so $(2p)^{2g} < (4q)^g$, which implies $p^2 < q$ (Lean Theorem~17).
+\end{proof}
+
+\section{Unconditional \texorpdfstring{$16$}{16}-Prime Forcing on Open \texorpdfstring{$x^7 + y^7 = z^p$}{x7 + y7 = zp}: Proof of Theorem~\ref{thm:D}}\label{sec:part2-thmD}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $(a,b,c)$ be a nontrivial primitive solution to $x^7 + y^7 = z^p$ with prime $p \notin \{2, 3, 7\}$. By Billerey--Chen--Dieulefait--Freitas~\cite[Theorem~1.4(1)]{BCDF25b}, we have $2 \mid ab$ and $7 \nmid (a + b)$, and by~\cite[Theorem~1.4(2)]{BCDF25b}, the residual isomorphism~\eqref{eq:bcdf-thm14} holds for \emph{every} prime ideal $\pp \mid p$ of $K_7 = \QQ(\zeta_7)^+$.
+
+Let $q \in S_{16} \setminus \{2, p\}$, and suppose for contradiction that $q \nmid ab$. Since $q \nmid a$, scaling $(a,b) \mapsto (1, B)$ with $B \equiv b a^{-1} \pmod q$ changes $C_7^-(a,b)_{\FF_q}$ at most by a quadratic twist (which negates Frobenius traces).
+
+\emph{Case 1: $q = 5$ (inert in $K_7$, $\Nm(\qq_5) = 125$).} Since $\gcd(7, 4) = 1$, $5 \mid (a^7 + b^7) \iff 5 \mid (a + b)$. For $J_7^-(0,1)$, Deuring's criterion gives $a_{\qq_5}(0,1) = 0$ (verified in PARI/GP: $P_5(x) = x^6 + 125$).
+\begin{itemize}[leftmargin=1.5em]
+\item If $5 \nmid (a + b)$ (good reduction, $B \in \{1, 2, 3\}$), exact Frobenius computation yields $|a_{\qq_5}(1,B)| \in \{6, 20\}$. Comparing traces in~\eqref{eq:bcdf-thm14} gives $p \mid 6$ or $p \mid 20$, impossible for $p \ge 11$ (Lean Theorem~22).
+\item If $5 \mid (a + b)$ (multiplicative reduction of $J_7^-(a,b)$ at $q = 5$, cf.~\cite[\S3--\S4]{BCDF25b}), comparing traces gives $\pm(5^3 + 1) \equiv a_{\qq_5}(0,1) = 0 \pmod{\pp}$, so $p \mid 126 = 2 \cdot 3^2 \cdot 7$, impossible for $p \ge 11$ (Lean Theorem~22).
+\end{itemize}
+Hence $5 \mid ab$ unconditionally for every prime $p \ge 11$.
+
+\emph{Case 2: $q \equiv 13 \pmod{28}$ with $q \le 937$ (all $14$ primes in Table~\ref{tab:q13mod28}).} Each such $q$ satisfies $q \equiv -1 \pmod 7$ (so $q$ splits completely in $K_7$ into three degree-$1$ primes and stays inert in $\QQ(\zeta_7)/K_7$, forcing $\alpha_q(0,1) = 0 \in \OK_{K_7}$) and $q \equiv 1 \pmod 4$ (so $(-1/q) = 1$ and $Q_q^{(1,0)}(u) = Q_q^{(0,1)}(u) = u^3$). Moreover, $\gcd(7, q - 1) = 1$ implies $q \mid (a^7 + b^7) \iff q \mid (a + b)$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Good reduction ($q \nmid (a + b)$):} Because~\eqref{eq:bcdf-thm14} holds for \emph{every} prime $\pp \mid p$ of $K_7$ and $p \neq 7$ is unramified in $K_7$, comparing traces of $\Frob_{\qq}$ against $\chi_{\pp}(\Frob_{\qq}) \cdot 0 = 0$ gives
+\[
+\alpha_q(a,b) \in \bigcap_{\pp \mid p} \pp = p \OK_{K_7}.
+\]
+Note that $\chi_{\pp}$ drops out identically because $\alpha_q(0,1) = 0$. Writing $Q_q(u) = u^3 + c_2 u^2 + c_1 u + c_0 \in \ZZ[u]$ for the characteristic polynomial of $\alpha_q(1,B)$, $\alpha_q \in p\OK_{K_7}$ implies $p \mid c_2$, $p^2 \mid c_1$, $p^3 \mid c_0$, and in particular $p \mid g_{\mathrm{all}} \coloneqq \gcd(|c_2|, |c_1|, |c_0|)$. By exhaustive PARI/GP computation over all $B \in \{1, \dots, q - 2\}$ for all $14$ primes $q \equiv 13 \pmod{28} \le 937$ (Table~\ref{tab:q13mod28}), we verify $c_0 \neq 0$ (hence $\alpha_q \neq 0$, $g_{\mathrm{all}} \neq 0$), $8 \mid c_0$ (confirming Theorem~\ref{thm:C}(ii)), and that every prime divisor $p \ge 5, p \neq 7$ of $g_{\mathrm{all}}$ satisfies $p = 5$ (and even $p = 5$ is absent for $q \le 293$). In addition, by Theorem~\ref{thm:C}(iii), any odd prime divisor $p$ satisfies $p < \sqrt{q} < 31$. Thus good reduction is \emph{completely eliminated} for every prime $p \ge 11$ ($p \neq q$) across all $14$ primes!
+\item \emph{Multiplicative reduction ($q \mid (a + b)$):} Steinberg level-lowering yields $\pm(q + 1) \equiv \alpha_q(0,1) = 0 \pmod{\pp}$, i.e., $p \mid (q + 1)$. For $q \in \{13, 41, 97, 293, 881\}$, $q + 1$ is $7$-smooth (Table~\ref{tab:q13mod28} and Lean Theorem~22), eliminating every $p \ge 5, p \neq 7$. Across all $14$ primes $q \le 937$, every prime factor of $q + 1$ is at most $67$ (Lean Theorem~23), eliminating every $p \ge 71$.
+\end{itemize}
+Combining Cases~1 and~2 gives parts~(i) and~(ii). For~(iii), at any odd prime $q$, exactly $2(q - 1)$ of the $q^2 - 1$ nonzero pairs $(a,b) \in (\ZZ/q\ZZ)^2 \setminus \{(0,0)\}$ satisfy $q \mid ab$, giving local survival density $\frac{2(q-1)}{q^2-1} = \frac{1}{(q+1)/2}$. By the Chinese Remainder Theorem, the exact survival fraction among locally primitive $2 \mid ab$ pairs is $\prod_{q \in S \setminus \{2\}} \frac{2}{q+1}$, yielding $1/D_6$ and $1/D_{15}$ (certified in Lean Theorem~23).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Complete exhaustive Frobenius trace audit across all $14$ primes $q \equiv 13 \pmod{28} \le 937$ for $J_7^-(1, B)$ ($1 \le B \le q - 2$). Across all $14$ primes, $c_0 \neq 0$, $8 \mid c_0$, and zero primes $p \ge 11$ survive good reduction.}
+\label{tab:q13mod28}
+\small
+\begin{tabular}{@{}rccrcc@{}}
+\toprule
+$q$ & $q + 1$ factorization & $q{+}1$ exc.\ ($\ge 5, \neq 7$) & $\#\{c_0 = 0\}$ & $8 \mid c_0$ & $\gcd(c_2,c_1,c_0)$ exc.\ ($\ge 5, \neq 7$) \\
+\midrule
+$13$  & $2 \cdot 7$                 & $\varnothing$ & $0$ & Yes & $\varnothing$ \\
+$41$  & $2 \cdot 3 \cdot 7$         & $\varnothing$ & $0$ & Yes & $\varnothing$ \\
+$97$  & $2 \cdot 7^2$               & $\varnothing$ & $0$ & Yes & $\varnothing$ \\
+$181$ & $2 \cdot 7 \cdot 13$        & $\{13\}$      & $0$ & Yes & $\varnothing$ \\
+$293$ & $2 \cdot 3 \cdot 7^2$       & $\varnothing$ & $0$ & Yes & $\varnothing$ \\
+$349$ & $2 \cdot 5^2 \cdot 7$       & $\{5\}$       & $0$ & Yes & $\{5\}$ \\
+$433$ & $2 \cdot 7 \cdot 31$        & $\{31\}$      & $0$ & Yes & $\{5\}$ \\
+$461$ & $2 \cdot 3 \cdot 7 \cdot 11$& $\{11\}$      & $0$ & Yes & $\{5\}$ \\
+$601$ & $2 \cdot 7 \cdot 43$        & $\{43\}$      & $0$ & Yes & $\{5\}$ \\
+$769$ & $2 \cdot 5 \cdot 7 \cdot 11$& $\{5, 11\}$   & $0$ & Yes & $\{5\}$ \\
+$797$ & $2 \cdot 3 \cdot 7 \cdot 19$& $\{19\}$      & $0$ & Yes & $\{5\}$ \\
+$853$ & $2 \cdot 7 \cdot 61$        & $\{61\}$      & $0$ & Yes & $\{5\}$ \\
+$881$ & $2 \cdot 3^2 \cdot 7^2$     & $\varnothing$ & $0$ & Yes & $\{5\}$ \\
+$937$ & $2 \cdot 7 \cdot 67$        & $\{67\}$      & $0$ & Yes & $\{5\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conditional Extensions: \texorpdfstring{$r = 5$}{r = 5}, \texorpdfstring{$r = 11$}{r = 11}, Sophie Germain, and \texorpdfstring{$r \equiv 11 \pmod{12}$}{r = 11 mod 12}}\label{sec:extensions}
+
+\begin{theorem}[Conditional CM-Forcing Extensions]\label{thm:E}
+Assume a nontrivial primitive solution $(a,b,c)$ to $x^r + y^r = z^p$ satisfies the residual CM congruence $\mathrm{(CM}_{r,p}\mathrm{)}$ in~\eqref{eq:cm-hyp} with $2 \mid ab$ and $r \nmid c$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{($r = 5$, combined with $2 \mid ab$ from~\cite{BCDF19})} Every prime $q \in \{3, 7, 11, 29\} \setminus \{p\}$ divides $ab$ for all $p \ge 7$ (excluding $p = 11$ at $q = 11$). In particular, $13{,}398 = 2 \cdot 3 \cdot 7 \cdot 11 \cdot 29 \mid ab$ for all primes $p \ge 13$ with $p \neq 29$, eliminating $719/720 > 99.86\%$ of locally primitive $2 \mid ab$ classes.
+\item \emph{($r = 11$)} We have $30 = 2 \cdot 3 \cdot 5 \mid ab$ for all $p \ge 13$ ($p \notin \{23, 67\}$), $690 = 30 \cdot 23 \mid ab$ for all $p \ge 13$ ($p \notin \{23, 67, 947, 3719\}$), and $152{,}490 = 2 \cdot 3 \cdot 5 \cdot 13 \cdot 17 \cdot 23 \mid ab$ for all $p > 3719$, eliminating $4{,}535/4{,}536 > 99.977\%$ of locally primitive $2 \mid ab$ classes.
+\item \emph{(Universal Sophie Germain collapse, $q = 2r + 1$)} For every odd Sophie Germain prime $r \ge 5$ (so $q = 2r + 1$ is prime), we have $q \equiv 3 \pmod 4$, and every good residue $(A,B) \bmod q$ satisfies $A^r \equiv B^r \pmod q$, collapsing $C_r^-(A,B)_{\FF_q}$ to a quadratic twist of $C_r^-(1,1)_{\FF_q}$ with $Q_q^{(1,B)}(u) = u^g$. Exhaustive PARI/GP replay confirms the exact $Q_q^{(1,0)}(u)$ norms for $r \in \{5, 11, 23, 29\}$, with zero odd good exceptional primes at $r = 5$ ($|\Nm| = 2^4$) and $r = 11$ ($|\Nm| = 2^{10}$), and single odd prime factors $367$ at $r = 23$ and $9{,}743$ at $r = 29$.
+\item \emph{(Universal $q = 3$ collapse for $r \equiv 11 \pmod{12}$)} For every odd prime $r$ and odd prime $p$, $3 \nmid abc$ forces $a \equiv b \pmod 3$ (Lean Theorem~19), collapsing good reduction to $C_r^-(1,1)_{\FF_3}$. Across all $8$ primes $r \equiv 11 \pmod{12} \le 131$ ($r \in \{11, 23, 47, 59, 71, 83, 107, 131\}$), $3$ is inert in $K_r$, $a_{\qq_3}(1,1) = 0$, and Stickelberger $3$-adic divisibility keeps good odd prime exceptions tiny ($\varnothing$ at $r = 11, 23$; $\{7\}$ at $r = 47, 59$; $\{23\}$ at $r = 71$; $\{5, 7\}$ at $r = 83$; $\{5\}$ at $r = 107$; $\{7, 29\}$ at $r = 131$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(i), exact PARI/GP Frobenius computation (with resultant verification that $\Frob_{q^2}$ has characteristic polynomial $(Y^2 - a_{\qq} Y + q^2)^2$ for inert $q \in \{3, 7\}$) yields: at $q = 3$, $a_{\qq_3}(1,0) = 0$, $|a_{\qq_3}(1,B)| = 4$, $3^2 + 1 = 10$; at $q = 7$, $a_{\qq_7}(1,0) = 0$, $|a_{\qq_7}(1,B)| \in \{4, 6, 12\}$, $7^2 + 1 = 50$; at $q = 11$, $Q_{11}^{(1,0)}(u) = u^2 - 4u - 16$, $Q_{11}^{(1,B)}(u) = u^2$, $|Q_{11}(\pm 12)| \in \{80, 176\}$; at $q = 29$, $Q_{29}^{(1,0)}(u) = u^2$, $\gcd(|c_1|, |c_0|)$ has no prime factor $\ge 7$, and $29 + 1 = 30$. Lean Theorem~24 certifies all universal-$p$ exclusions and $D = 720$.
+
+For~(ii), exact resultant verification at inert $q \in \{3, 5, 13, 17\}$ gives $a_{\qq}(1,0) = 24, 90, 0, 0$ with maximal good/multiplicative prime exceptions $(3, 67)$, $(7, 67)$, $(199, 2411)$, $(47, 101)$, while split Sophie Germain $q = 23$ has $Q_{23}^{(1,0)}(u) = u^5 + 12u^4 - 48u^3 - 960u^2 - 2560u + 1024$, $Q_{23}^{(1,B)}(u) = u^5$, $|Q_{23}(0)| = 2^{10}$, and $|Q_{23}(\pm 24)| \in \{2^{10}\cdot 11 \cdot 947,\, 2^{10}\cdot 3719\}$ (Lean Theorem~24).
+
+For~(iii), $2(2k+1) + 1 \equiv 3 \pmod 4$, and Fermat's little theorem $a^{2r} \equiv 1 \pmod q$ splits as $(a^r - 1)(a^r + 1) \equiv 0 \pmod q$ (Lean Theorem~18). Thus for $q \nmid AB(A^r + B^r)$, $A^r \equiv -B^r$ is excluded, forcing $A^r \equiv B^r \pmod q$. Writing $B \equiv A\zeta_0 \pmod q$ with $\zeta_0^r = 1$ and setting $\eta = \zeta_0^{(r+1)/2}$ (so $\eta^2 = \zeta_0$ and $\eta^r = 1$) gives $F_r^-(A\eta X; A, A\eta^2) = A^r \eta^r D_r(X, -1) = A^r F_r^-(X; 1, 1)$, so $C_r^-(A,B)_{\FF_q}$ is a quadratic twist of $C_r^-(1,1)_{\FF_q}$. Since $D_r(-X, -1) = -D_r(X, -1)$, $C_r^-(1,1)$ admits the order-$4$ automorphism $\iota(X, Y) = (-X, iY)$ (inducing $i$ on $J_r^-(1,1)$ since $\iota^2(X, Y) = (X, -Y)$). On the double cover $\widetilde{C}_r : z^2 = u^{2r+1} - u$ mapping to $C_r^-(1,1)$ via $\pi(u, z) = (u - u^{-1}, u^{-(r+1)/2} z)$ with deck involution $\tau(u, z) = (-u^{-1}, (-1)^{(r+1)/2} u^{-(r+1)} z)$, the lift $\tilde{\iota}(u, z) = (-u, (-1)^{(r+1)/2} iz)$ satisfies $\pi \circ \tilde{\iota} = \iota \circ \pi$ and commutes identically with both $\tau$ and $\sigma(u, z) = (\zeta_r^2 u, \zeta_r z)$, while $\tau \sigma \tau = \sigma^{-1}$; hence $\sigma + \sigma^{-1}$ descends to $J_r^-(1,1)$ generating $\OK_{K_r} = \ZZ[\zeta_r + \zeta_r^{-1}]$ and commutes with $\iota$, which therefore generates CM by $K_r(i)/K_r$. Because $q \equiv 1 \pmod r$ splits completely in $K_r$ while $q \equiv 3 \pmod 4$ makes $-1$ a non-square in $\FF_q$, every prime $\qq \mid q$ of $K_r$ is inert in $K_r(i)/K_r$, so $\Frob_q \circ i = -i \circ \Frob_q$ on $T_\ell(J_r^-(1,1))$, forcing $\alpha_q(1,1) = -\alpha_q(1,1) = 0$ and $Q_q^{(1,B)}(u) = u^g$ for every odd Sophie Germain prime $r \ge 5$. Part~(iv) follows from $x^{2k+1} \equiv x \pmod 3$ and exact PARI/GP computation of $P_3(x) = x^{2g} - a_{\qq_3} x^g + 3^g$.
+\end{proof}
+
+\section{Multi-Frey Local Obstruction Analysis and Open Frontier on \texorpdfstring{$x^7 + y^7 = z^p$}{x7 + y7 = zp}}\label{sec:multifrey}
+
+To clarify why complete elimination of the $2 \mid ab$ branch of $x^7 + y^7 = z^p$ remains open (without Darmon's Big Image Conjecture), we audit the two standard Freitas multi-Frey elliptic curves~\cite{Fre15,BCDF25b} attached to the actual cyclotomic factors $g_0 = (A + B)^2$ and $g_j = A^2 + t_j AB + B^2$ ($j = 1, 2, 3$) of $A^7 + B^7$ over $K_7 = \QQ(\zeta_7)^+$. These satisfy the exact same-sign ternary syzygies (Lean Theorem~20):
+\[
+(t_2 - t_3) g_1 + (t_3 - t_1) g_2 + (t_1 - t_2) g_3 = 0, \qquad
+(t_1 - t_2) g_0 + (t_2 - 2) g_1 + (2 - t_1) g_2 = 0,
+\]
+defining Frey elliptic curves $E^{(1)}_{a,b}$ and $E^{(2)}_{a,b}$ over $K_7$. Because $t_1 \equiv t_2 \equiv t_3 \equiv 2 \pmod{\pp_7}$ with $v_{\pp_7}(t_i - t_j) = v_{\pp_7}(t_i - 2) = 1$, whenever $7 \nmid (a + b)$ we have $g_0 \equiv g_j \equiv (a+b)^2 \not\equiv 0 \pmod{\pp_7}$; hence both $E^{(1)}_{a,b}$ and $E^{(2)}_{a,b}$ are quadratic twists by a $\pp_7$-uniformizer of curves with good reduction at $\pp_7$, giving Kodaira type $\mathrm{I}_0^*$ and exact conductor exponent $f_{\pp_7} = 2$ ($\mathrm{Nm}(\pp_7^2) = 49$). At the inert dyadic prime $\qq_2 = (2)$ ($\mathrm{Nm}(\qq_2) = 8$), Tate's algorithm depends only on $(a, b) \bmod 16$, and our PARI/GP script verifies the exact $\qq_2$-conductor exponents via \texttt{elllocalred} at the canonical class representatives $(0,1)$, $(2,1)$, and $(4,1)$ (confirming $f_{\qq_2} = 2, 3, 2$ for $E^{(1)}$ and $3, 4, 3$ for $E^{(2)}$), revealing a sharp structural split:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Obstruction for $4 \mid ab$:} Whenever $4 \mid ab$ and $7 \nmid (a+b)$, both $E^{(1)}_{a,b}$ (conductor $\qq_2^2 \pp_7^2$, norm $3{,}136$, Kodaira types $(\mathrm{IV}, \mathrm{I}_0^*)$) and $E^{(2)}_{a,b}$ (conductor $\qq_2^3 \pp_7^2$, norm $25{,}088$, Kodaira types $(\mathrm{III}, \mathrm{I}_0^*)$) match the trivial curves $E^{(1)}_{0,1}$ and $E^{(2)}_{0,1}$ identically at $\{\qq_2, \pp_7\}$. Consequently, neither local conductor jumps nor symplectic obstructions at $\{2, 7\}$ separate $4 \mid ab$ from $(0,1)$.
+\item \textbf{Open target $2 \parallel ab$:} In contrast, when $2 \parallel ab$ ($7 \nmid a+b$), the $\qq_2$-conductor of $E^{(1)}_{a,b}$ jumps from tame $f = 2$ ($\mathrm{IV}$, inertia order $3$) to wild $f = 3$ ($\mathrm{III}$, non-abelian inertia $\mathrm{SL}_2(\FF_3)$ of order $24$, Serre level $\qq_2^3 \pp_7^2$, norm $25{,}088$), while $E^{(2)}_{a,b}$ jumps to $f = 4$ ($\mathrm{II}$, norm $200{,}704$). Since $\gcd(p, 24) = 1$ for every $p \ge 5$, wild inertia of order $24$ cannot match tame inertia of order $3$ modulo any prime $p \ge 5$, so $E^{(1)}_{a,b}$ is locally separated from $E^{(1)}_{0,1}$ for every $p \ge 5$. Eliminating the Hilbert newforms at this wild $2 \parallel ab$ level in combination with Theorem~\ref{thm:D} is a concrete open target for future work.
+\end{itemize}
+
+\section{Formal Verification and Reproducibility Boundary}\label{sec:verification}
+
+To ensure strict verifiability and prevent any ambiguity between machine-checked algebra, symbolic computation, and cited analytic/arithmetic theorems, Table~\ref{tab:boundary} records the exact verification boundary of every component of this paper.
+
+\begin{table}[ht]
+\centering
+\caption{Exact verification boundary across Lean~4.35.0, PARI/GP, Python, and cited literature.}
+\label{tab:boundary}
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.44\textwidth} @{}}
+\toprule
+Layer & Artifacts & Verified Scope \\
+\midrule
+\textbf{Lean~4.35.0} (zero external imports, $24$ theorems, $0$ warnings, standard core axioms only) & \nolinkurl{lean/BealDarmonUniversal2026.lean}, \nolinkurl{lean/verify_lean.sh} &
+Parity permutation and $2^{e_E+1}$ divisibility; $\midop_3 \le \max(a,\min(b,c))$; list-induction radical bounds; exact $(k_1,k_2)$ median/product simplex extrema and vertex sharpness; $(1,1)$ four-condition dichotomy; $4/\sqrt{3}$ and $K_2/36$ folding; $q_2$/primorial thresholds; Dickson root $B-A$; quadratic-factor discriminant identity; algebraic Weil norm step $(2p)^{2g} < (4q)^g \Rightarrow p^2 < q$; Sophie Germain and mod-$3$ collapses; same-sign Freitas syzygies; universal-$p$ Euclid prime exclusions ($r=5,7,11$) and $D_{15} > 10^{31}$. \\
+\addlinespace[4pt]
+\textbf{PARI/GP} (standalone from-scratch replay + tamper mode) & \nolinkurl{verifier/verify_darmon_certificates.gp} &
+Symbolic discriminants ($r=3,5,7$); exact $[1,2,\dots,2]$ factorizations; all $14$ primes $q \equiv 13 \pmod{28} \le 937$ plus $q=5$ for $r=7$; exact $\Frob_{q^g}$ resultants and split traces for $r=5,11$; Sophie Germain $r \in \{5,11,23,29\}$; $q=3$ across $r \equiv 11 \pmod{12} \le 131$; same-sign $E^{(1)}, E^{(2)}$ $\qq_2$-conductors over $K_7$ at representatives $(0,1), (2,1), (4,1)$. \\
+\addlinespace[4pt]
+\textbf{Python} (zero-\texttt{assert}, \texttt{PYTHONOPTIMIZE=1}, $7$ negative controls) & \nolinkurl{verifier/verify_all.py}, \nolinkurl{verifier/run_tamper_tests.py} &
+All $21$ pairs $1 \le k_1 \le k_2 \le 6$ simplex audits; residual $(1,1)$ polylog and $(k_E, q_2)$ tables; $36$-case benchmark suite of coprime power triples (Fermat--Catalan, $abc$, composite-odd, $(1,1)$ $k_E=1\dots5$); textual cross-check of committed PARI/GP log; $7$ negative-control tamper tests confirming non-zero exit rejection. \\
+\addlinespace[4pt]
+\textbf{Cited peer-reviewed literature} (not re-proved in Lean) & \cite{BL96,Mat00,SY01,Yu07,Lau08,BCDF19,Moc22,Pas24Sh,Pas24Inv,BCDF25a,BCDF25b,GS25} &
+Archimedean and $p$-adic linear forms in logarithms; Stewart--Yu and Past\'en $abc$ bounds; modularity, level-lowering, and Theorem~1.4(1)--(2) of Billerey--Chen--Dieulefait--Freitas on $x^7+y^7=z^p$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ACIKMM24}
+M.~Azon, M.~Curc\'o-Iranzo, M.~Khawaja, C.~Maistret, and D.~Mocanu,
+\emph{Conductor exponents for families of hyperelliptic curves},
+preprint, arXiv:2410.21134v2 (2024).
+
+\bibitem{BDF25}
+A.~Best, S.~R.~Dahmen, and N.~Freitas,
+\emph{On the generalized Fermat equation $x^{13} + y^{13} = z^n$},
+preprint, arXiv:2510.12092 (2025).
+
+\bibitem{BCDF19}
+N.~Billerey, I.~Chen, L.~Dieulefait, and N.~Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r, r, p)$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), no.~12, 8651--8677.
+
+\bibitem{BCDF25a}
+N.~Billerey, I.~Chen, L.~Dieulefait, and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, I},
+J.\ Reine Angew.\ Math.\ (Crelle) \textbf{822} (2025), 107--146 (arXiv:2205.15861).
+
+\bibitem{BCDF25b}
+N.~Billerey, I.~Chen, L.~Dieulefait, and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, II},
+Math.\ Comp.\ \textbf{94} (2025), 1977--2003 (arXiv:2308.07062).
+
+\bibitem{BK18}
+Y.~Bugeaud and H.~Kaneko,
+\emph{On the digital representation of smooth numbers},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{165} (2018), no.~3, 533--540 (arXiv:1704.00432).
+
+\bibitem{BL96}
+Y.~Bugeaud and M.~Laurent,
+\emph{Minoration effective de la distance $p$-adique entre puissances de nombres alg\'ebriques},
+J.\ Number Theory \textbf{61} (1996), no.~2, 311--342.
+
+\bibitem{CGVT25}
+P.-J.~Cazorla Garc\'ia and L.~Villagra Torcomian,
+\emph{On the conductor of a family of Frey hyperelliptic curves},
+preprint, arXiv:2503.21568 (2025).
+
+\bibitem{Dar00}
+H.~Darmon,
+\emph{Rigid local systems, Hilbert modular forms, and Fermat's last theorem},
+Duke Math.\ J.\ \textbf{102} (2000), no.~3, 413--449.
+
+\bibitem{Fre15}
+N.~Freitas,
+\emph{Recipes to Fermat-type equations of the form $x^r + y^r = C z^p$},
+Math.\ Z.\ \textbf{279} (2015), no.~3--4, 605--639.
+
+\bibitem{FNS20}
+N.~Freitas, B.~Naskr\k{e}cki, and M.~Stoll,
+\emph{The generalized Fermat equation with exponents $2, 3, n$},
+Compos.\ Math.\ \textbf{156} (2020), no.~1, 77--113.
+
+\bibitem{GS25}
+A.~Gherga and S.~Siksek,
+\emph{Efficient resolution of Thue--Mahler equations},
+Algebra Number Theory \textbf{19} (2025), arXiv:2207.14492.
+
+\bibitem{Lau08}
+M.~Laurent,
+\emph{Linear forms in two logarithms and interpolation determinants II},
+Acta Arith.\ \textbf{133} (2008), no.~4, 325--348.
+
+\bibitem{Mat00}
+E.~M.~Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers. II},
+Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
+
+\bibitem{Moc22}
+D.~Mocanu,
+\emph{Asymptotic Fermat for signatures $(r, r, p)$ using the modular approach},
+preprint, arXiv:2212.10627 (2022).
+
+\bibitem{Pas24Sh}
+H.~Past\'en,
+\emph{Shimura curves and the $abc$ conjecture},
+J.\ Number Theory \textbf{254} (2024), 214--335.
+
+\bibitem{Pas24Inv}
+H.~Past\'en,
+\emph{The largest prime factor of $n^2 + 1$ and improvements on subexponential $ABC$},
+Invent.\ Math.\ \textbf{236} (2024), no.~1, 373--385 (arXiv:2312.03566).
+
+\bibitem{SY01}
+C.~L.~Stewart and K.~Yu,
+\emph{On the $abc$ conjecture, II},
+Duke Math.\ J.\ \textbf{108} (2001), no.~1, 169--181.
+
+\bibitem{Yu07}
+K.~Yu,
+\emph{$p$-adic logarithmic forms and group varieties III},
+Forum Math.\ \textbf{19} (2007), no.~2, 187--280.
+
+\end{thebibliography}
+
+\end{document}

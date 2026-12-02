@@ -1,0 +1,17 @@
+ALL_PYTHON_CHECKS_PASSED (PYTHONOPTIMIZE=1, elapsed=0.0427s)
+  General (k1, k2) pairs verified: 21/21
+  Coprime power-triple benchmark suite: 36/36 (false_kills=0)
+  Residual (1,1) K2/36=23.1111, polylog gains={'100': 24.682, '1000': 119.097}
+  Part II M_16=495430855357792529189016822498811730 (D_15=10354820789825048661061611799125 > 10^31)
+  Committed GP log textually cross-checked: True
+---
+[PASS] AST zero-assert audit: 2/2 Python scripts have 0 assert nodes
+[PASS] Baseline verify_all.py under PYTHONOPTIMIZE=1 -> exit=0
+[PASS] Negative control tamper_frobenius_norm      -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: GP replay log missing or corrupted Frobenius norm certificate at q=13
+[PASS] Negative control tamper_k2_over_36          -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: AM-GM folding constant 144 violates 36 * L1 * L2 * H^2 <= L^4
+[PASS] Negative control tamper_k1k2_exponent       -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: Median grid exceeded bound at (1, 1)
+[PASS] Negative control tamper_benchmark_triple    -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: Equation A^x + B^y = C^z failed on FC5_TAMPERED
+[PASS] Negative control tamper_m16_modulus         -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: M16 mismatch: 495430855357792529189016822498811730 != 495430855357792529189016822498811732
+[PASS] Negative control tamper_dickson_root        -> rejected (exit=1): RuntimeError: VERIFICATION_FAILURE: Darmon Dickson root failed for r=7, A=1, B=2: got -254
+[PASS] Negative control GP_TAMPER_MODE=1           -> rejected (exit=1): GP_VERIFICATION_FAILURE: Split q=13 mod 28 invariant failed
+ALL_NEGATIVE_CONTROL_TESTS_PASSED

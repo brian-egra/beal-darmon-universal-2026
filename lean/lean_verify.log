@@ -1,0 +1,36 @@
+=== Lean Version ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+=== Forbidden Token Audit ===
+ZERO_FORBIDDEN_TOKENS
+=== Kernel Compilation & Axiom Audit ===
+'BealDarmonUniversal2026.beal_parity_permutation_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealDarmonUniversal2026.mid3_le_max_min' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.min_max_prime_power_le_list_prod' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.general_k1k2_discrete_radical_inequality' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.general_k1k2_median_simplex_exact' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.general_k1k2_product_simplex_exact' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.general_k1k2_strict_improvement_and_23' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.general_k1k2_exact_vertex_tightness' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.residual_1_1_four_condition_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealDarmonUniversal2026.pasten_section5_optimal_cutoff_sq' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.case11_bugeaud_laurent_polylog4_algebra' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.case11_odd_E_prime_power_list_bound' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.case11_q2_threshold_and_primorial_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealDarmonUniversal2026.case11_polylog_total_height_sum_bound' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.darmon_dickson_exact_root_B_minus_A' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.universal_dickson_quadratic_factor_disc' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.universal_odd_r_weil_2p_bound' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.universal_sophie_germain_q_mod4_and_rth' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.universal_q3_odd_power_mod3_collapse' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.r7_freitas_same_sign_syzygies' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.r7_v2_norm_inert2_cubic_divisibility' depends on axioms: [propext]
+'BealDarmonUniversal2026.r7_open_all_7smooth_prime_exclusions' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.r7_open_14primes_qplus1_ge71_exclusion' depends on axioms: [propext, Quot.sound]
+'BealDarmonUniversal2026.r5_and_r11_forcing_prime_exclusions' depends on axioms: [propext, Quot.sound]
+ELAPSED=6.96s
+EXIT_CODE=0
+ALL_24_THEOREMS_VERIFIED
